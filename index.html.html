@@ -6,15 +6,70 @@
   <title>Katerin Atelier | Candle Bouquets</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
   <style>
+/* Кнопка Вгору */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  background: #d4af37;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none; /* З'явиться при скролі */
+  z-index: 1000;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+#backToTop:hover {
+  background: #b8962e;
+  transform: translateY(-3px);
+}
+
+/* Анімація появи */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Покращення карток галереї */
+.card {
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+    /* БАЗОВІ СТИЛІ */
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
       background-color: #fcfbf9;
-      color: #222;
+      color: #4a4a4a;
       scroll-behavior: smooth;
+      line-height: 1.6;
     }
 
-    /* Мовне меню */
+    /* МОВНЕ МЕНЮ */
     .lang-switcher {
       position: fixed;
       top: 20px;
@@ -22,11 +77,10 @@
       z-index: 1000;
       display: flex;
       gap: 15px;
-      background: rgba(0,0,0,0.4);
-      padding: 10px 20px;
+      background: rgba(0,0,0,0.6);
+      padding: 8px 20px;
       border-radius: 30px;
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
     }
 
     .lang-switcher span {
@@ -44,138 +98,158 @@
       color: #d4af37;
     }
 
-    /* Обкладинка */
+    /* ОБКЛАДИНКА (HERO) */
     .hero {
       position: relative;
       height: 100vh;
-      width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      /* ЗАМІНІТЬ 'new-bg.jpg' НА НАЗВУ ВАШОГО ФАЙЛУ */
-      background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3)), 
+      background: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)), 
                   url('new-bg.jpg') no-repeat center center;
-      background-size: 100% 100%;
-      image-rendering: -webkit-optimize-contrast;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 10;
+      background-size: cover;
     }
 
     .logo-ka {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(100px, 20vw, 160px);
+      font-size: clamp(80px, 15vw, 140px);
       font-weight: 700;
+      color: #d4af37;
       line-height: 0.8;
-      margin: 0;
-      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b8962e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
-      letter-spacing: -5px;
+      margin-bottom: 10px;
     }
 
     .brand-name {
       font-family: 'Playfair Display', serif;
       font-size: clamp(24px, 5vw, 42px);
-      letter-spacing: 12px;
+      letter-spacing: 10px;
       text-transform: uppercase;
       color: #fff;
-      margin-top: 20px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
 
     .tagline {
-      margin-top: 10px;
       font-size: 14px;
-      letter-spacing: 6px;
+      letter-spacing: 5px;
       text-transform: uppercase;
       color: #f3e5ab;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+      margin-bottom: 30px;
     }
 
-    /* Кнопки */
-    .btn-action, .btn-social {
-  display: inline-block;
-  margin: 10px;
-  padding: 15px 45px;
-  /* Колір рамки - тепле золото */
-  border: 2px solid #d4af37; 
-  text-decoration: none;
-  /* Колір тексту */
-  color: #d4af37; 
-  background: transparent;
-  transition: 0.4s ease;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-weight: 600;
-}
+    /* КНОПКИ */
+    .btn-action {
+      display: inline-block;
+      padding: 15px 40px;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      transition: 0.4s;
+    }
 
-.btn-action:hover, .btn-social:hover {
-  /* При наведенні кнопка стає повністю золотою з білим текстом */
-  background-color: #d4af37;
-  color: #ffffff;
-  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
-  transform: translateY(-2px);
-}
+    .btn-action:hover {
+      background: #d4af37;
+      color: white;
+    }
 
-    /* Секції */
+    /* СЕКЦІЇ */
     section {
       padding: 100px 20px;
-      max-width: 1100px;
+      max-width: 1000px;
       margin: auto;
       text-align: center;
     }
 
     h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 36px;
+      font-size: 32px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
       margin-bottom: 40px;
-      letter-spacing: 2px;
     }
 
+    /* ГАЛЕРЕЯ */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .card {
+      aspect-ratio: 1/1;
       background: #fff;
-      height: 350px;
+      border: 1px solid #eee;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ccc;
-      border: 1px solid #eee;
-      border-radius: 2px;
-      transition: 0.3s;
+      transition: 0.4s;
+      overflow: hidden;
     }
 
     .card:hover {
-      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
     }
 
-    .social-links {
-      margin-top: 40px;
+    /* БЛОК КОНТАКТІВ (НОВИЙ) */
+    .contact-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 30px;
     }
 
+    .contact-item {
+      text-decoration: none;
+      color: #4a4a4a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .contact-item:hover {
+      color: #d4af37;
+      transform: translateY(-5px);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      border: 1px solid #d4af37;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    /* ФУТЕР */
     footer {
-      padding: 60px;
-      background: #111;
-      color: #555;
-      text-align: center;
+      padding: 40px;
+      background: #1a1a1a;
+      color: #888;
       font-size: 12px;
-      letter-spacing: 2px;
+    }
+footer a {
+      color: #888;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      color: #d4af37;
     }
   </style>
 </head>
 <body>
-<div class="lang-switcher">
+
+  <div class="lang-switcher">
     <span onclick="changeLang('uk')" id="btn-uk" class="active">UKR</span>
     <span onclick="changeLang('en')" id="btn-en">ENG</span>
     <span onclick="changeLang('de')" id="btn-de">DEU</span>
@@ -193,33 +267,57 @@
 
   <section id="about">
     <h2 id="about-title">Про нас</h2>
-    <p id="about-text" style="font-size: 18px; line-height: 1.8; color: #555;">Ми створюємо унікальні букети зі свічок ручної роботи, які дарують атмосферу тепла та затишку у вашому домі.</p>
+    <p id="about-text">Ми створюємо унікальні букети зі свічок ручної роботи, які дарують атмосферу тепла та затишку у вашому домі.</p>
   </section>
 
   <section id="gallery">
     <h2 id="gallery-title">Галерея</h2>
     <div class="gallery-grid">
-      <div class="card">Фото 1</div>
-      <div class="card">Фото 2</div>
-      <div class="card">Фото 3</div>
+      <div class="card">
+  <img src="candle1.jpg" alt="Букет зі свічок">
+</div>
+      <div class="card">
+  <img src="candle2.jpg" alt="Букет зі свічок">
+</div>
+      <div class="card">
+  <img src="candle3.jpg" alt="Букет зі свічок">
+</div>
     </div>
   </section>
 
-  <section id="contacts">
+  <section id="contacts" class="contact-section">
     <h2 id="contact-title">Контакти</h2>
-    <div class="social-links">
-      <<a href="https://www.instagram.com/kat.ya_sydoruk?igsh=bG5nOGRnN212bWdz" target="_blank" class="btn-action" style="color:#d4af37; margin:10px;">Instagram</a>
-      <a href="#" class="btn-action" style="color:#d4af37; margin:10px;">Telegram</a>
+    <p>Для замовлення пишіть у зручний месенджер:</p>
+    <div class="contact-grid">
+      
+      <a href="https://wa.me/380969265080" target="_blank" class="contact-item">
+        <div class="contact-icon">WA</div>
+        <span>WhatsApp</span>
+      </a>
+
+      <a href="https://www.instagram.com/kat.ya_sydoruk" target="_blank" class="contact-item">
+        <div class="contact-icon">IG</div>
+        <span>Instagram</span>
+      </a>
+
+      <a href="mailto:katia.sidoruk.92@gmail.com" class="contact-item">
+        <div class="contact-icon">@</div>
+        <span>E-mail</span>
+      </a>
+
+    </div>
+</section>
+    <div style="margin-top: 40px; font-size: 14px; opacity: 0.7;">
+      <p>📍 An der Glaschütte 32, Ibbenbüren, Germany</p>
     </div>
   </section>
 
   <footer>
     <p>&copy; 2024 Katerin Atelier. Alle Rechte vorbehalten.</p>
     <nav>
-        <a href="impressum.html">Impressum</a> | 
-        <a href="datenschutz.html">Datenschutz</a>
+      <a href="impressum.html">Impressum</a> | 
+      <a href="datenschutz.html">Datenschutz</a>
     </nav>
-</footer>
   </footer>
 
   <script>
@@ -266,7 +364,7 @@
       document.getElementById('main-title').innerText = translations[lang].title;
       document.getElementById('main-sub').innerText = translations[lang].sub;
       document.getElementById('btn-order').innerText = translations[lang].order;
-      document.getElementById('about-title').innerText = translations[lang].aboutT;
+document.getElementById('about-title').innerText = translations[lang].aboutT;
       document.getElementById('about-text').innerText = translations[lang].aboutX;
       document.getElementById('gallery-title').innerText = translations[lang].galleryT;
       document.getElementById('contact-title').innerText = translations[lang].contactT;
@@ -274,7 +372,37 @@
       document.querySelectorAll('.lang-switcher span').forEach(s => s.classList.remove('active'));
       document.getElementById('btn-' + lang).classList.add('active');
     }
-  </script>
+// 1. Функція появи елементів при скролі
+function reveal() {
+  var reveals = document.querySelectorAll(".reveal");
+  for (var i = 0; i < reveals.length; i++) {
+    var windowHeight = window.innerHeight;
+    var elementTop = reveals[i].getBoundingClientRect().top;
+    var elementVisible = 150;
+    if (elementTop < windowHeight - elementVisible) {
+      reveals[i].classList.add("active");
+    }
+  }
+}
 
+window.addEventListener("scroll", reveal);
+
+// 2. Логіка кнопки "Нагору"
+const backToTopBtn = document.getElementById("backToTop");
+
+window.onscroll = function() {
+  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+    backToTopBtn.style.display = "block";
+  } else {
+    backToTopBtn.style.display = "none";
+  }
+  reveal(); // Також викликаємо анімацію появи
+};
+
+backToTopBtn.onclick = function() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+<button id="backToTop" title="Нагору">↑</button>
+  </script>
 </body>
 </html>
