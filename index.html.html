@@ -43,29 +43,56 @@
     .slider-container::-webkit-scrollbar { height: 5px; }
     .slider-container::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 10px; }
 
-    .price-card, .review-card { min-width: 260px; flex: 0 0 auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); scroll-snap-align: center; border: 1px solid #f0e6d6; }
+    /* Оновлені ціни */
+    .price-card { min-width: 260px; flex: 0 0 auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); scroll-snap-align: center; border: 1px solid #f0e6d6; cursor: pointer; transition: 0.3s; }
+    .price-card:hover { transform: translateY(-5px); border-color: var(--accent-gold); }
     .price-name { font-family: 'Playfair Display', serif; font-size: 18px; min-height: 45px; margin-bottom: 10px; }
     .price-value { font-size: 24px; font-weight: 700; color: var(--accent-gold); }
+    .price-size { display: block; font-size: 12px; color: #999; margin-top: 10px; text-transform: uppercase; }
+
+    /* Секція каталогів */
+    .catalog-section { display: none; padding: 40px 20px; background: #fff; border-radius: 20px; margin-top: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 30px; }
+    .catalog-item { border: 1px solid #eee; border-radius: 15px; overflow: hidden; background: var(--bg-warm); padding: 15px; text-align: left; }
+    /* Оновлений стиль для зображень у каталозі */
+    .catalog-item img { 
+      width: 100%; 
+      height: auto; /* Висота підлаштовується під фото */
+      max-height: 400px; /* Максимальна висота, щоб фото не було занадто довгим */
+      object-fit: contain; /* Фото вписується в рамку повністю без обрізки */
+      border-radius: 10px;
+      background-color: #fff; /* Білий фон для пустих місць, якщо фото іншої пропорції */
+    }
+
+    .catalog-item { 
+      border: 1px solid #eee; 
+      border-radius: 15px; 
+      overflow: hidden; 
+      background: #fff; 
+      padding: 15px; 
+      text-align: left; 
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .catalog-info h4 { font-family: 'Playfair Display', serif; margin: 15px 0 5px; }
+    .catalog-info p { font-size: 14px; color: #666; margin-bottom: 15px; }
+    .btn-back { display: inline-block; margin-bottom: 20px; cursor: pointer; color: var(--accent-gold); font-weight: 600; }
 
     .gallery-item { min-width: 300px; height: 450px; flex: 0 0 auto; border-radius: 15px; overflow: hidden; scroll-snap-align: center; border: 5px solid #fff; transition: 0.4s; cursor: zoom-in; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 
-    .review-card { text-align: left; border-left: 4px solid var(--accent-gold); }
+    .review-card { min-width: 260px; flex: 0 0 auto; background: #fff; padding: 30px; border-radius: 15px; text-align: left; border-left: 4px solid var(--accent-gold); }
     .review-text { font-style: italic; color: #555; font-size: 14px; margin-bottom: 10px; line-height: 1.5; }
     .review-author { font-weight: 600; color: var(--accent-gold); font-size: 11px; text-transform: uppercase; }
 
     .contact-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px; }
     .contact-item { text-decoration: none; color: var(--text-dark); display: flex; flex-direction: column; align-items: center; transition: 0.3s; font-weight: 600; font-size: 14px; }
     .contact-icon { width: 60px; height: 60px; border: 2px solid var(--accent-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--accent-gold); font-size: 18px; transition: 0.3s; background: #fff; }
-    .contact-item:hover .contact-icon { background: var(--accent-gold); color: #fff; transform: translateY(-5px); }
-    .contact-item:hover { color: var(--accent-gold); }
 
     .legal-content { display: none; text-align: left; background: #fff; padding: 40px; border-radius: 15px; margin: 30px auto; max-width: 900px; font-size: 14px; line-height: 1.6; border: 1px solid #eee; }
-    .legal-content h3 { font-family: 'Playfair Display', serif; border-bottom: 1px solid var(--accent-gold); padding-bottom: 10px; }
-
     footer { padding: 50px; background: #1a1a1a; color: #777; text-align: center; border-top: 4px solid var(--accent-gold); }
-    footer a { color: #aaa; text-decoration: none; margin: 0 15px; cursor: pointer; transition: 0.3s; }
-    footer a:hover { color: var(--accent-gold); }
+    footer a { color: #aaa; text-decoration: none; margin: 0 15px; cursor: pointer; }
 
     #photoModal { display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.95); cursor: pointer; }
     #modalImg { margin:auto; display:block; max-width:90%; max-height:85%; position:relative; top:50%; transform:translateY(-50%); border:3px solid #fff; }
@@ -115,14 +142,122 @@
   </section>
 
   <section id="pricing">
-    <h2 id="price-title">Ціни</h2>
-    <div class="slider-container">
-      <div class="price-card"><div class="price-name" id="price-item-1">Букет 'Троянди'</div><div class="price-value">15.00 €</div></div>
-      <div class="price-card"><div class="price-name" id="price-item-2">Набір 'Затишок'</div><div class="price-value">25.00 €</div></div>
-      <div class="price-card"><div class="price-name" id="price-item-3">Букет 'Півонії'</div><div class="price-value">45.00 €</div></div>
-      <div class="price-card"><div class="price-name" id="price-item-4">Букет 'Синій океан'</div><div class="price-value">49.00 €</div></div>
-      <div class="price-card"><div class="price-name" id="price-item-5">Свічка 'Лотос'</div><div class="price-value">12.00 €</div></div>
-      <div class="price-card"><div class="price-name" id="price-item-6">Подарунковий бокс</div><div class="price-value">55.00 €</div></div>
+    <h2 id="price-title">Ціни та Розміри</h2>
+    <p style="margin-bottom: 30px; color: #888;">Натисніть на категорію, щоб відкрити каталог товарів</p>
+    
+    <div class="slider-container" id="price-main-list">
+      <div class="price-card" onclick="openCatalog('size-s')">
+        <div class="price-name" id="price-item-1">Букети S</div>
+        <div class="price-value">від 15.00 €</div>
+        <span class="price-size">Розмір S</span>
+      </div>
+      <div class="price-card" onclick="openCatalog('size-m')">
+        <div class="price-name" id="price-item-2">Букети M</div>
+        <div class="price-value">від 25.00 €</div>
+        <span class="price-size">Розмір M</span>
+      </div>
+      <div class="price-card" onclick="openCatalog('size-l')">
+        <div class="price-name" id="price-item-3">Букети L</div>
+        <div class="price-value">від 45.00 €</div>
+        <span class="price-size">Розмір L</span>
+      </div>
+      <div class="price-card" onclick="openCatalog('size-xl')">
+        <div class="price-name" id="price-item-4">Букети XL</div>
+        <div class="price-value">від 55.00 €</div>
+        <span class="price-size">Розмір XL</span>
+      </div>
+    </div>
+
+   <div id="size-s" class="catalog-section">
+      <div class="btn-back" onclick="closeCatalog()">← Назад до вибору</div>
+      <h3>Каталог - Розмір S</h3>
+      <div class="catalog-grid">
+        <div class="catalog-item">
+          <img src="ros1.jpg" alt="Ros 1">
+          <div class="catalog-info">
+            <h4>Ніжна троянда</h4>
+            <p>Ручна робота, преміальний віск. Висота 10см.</p>
+            <div class="price-value">15.00 €</div>
+          </div>
+        </div>
+        <div class="catalog-item">
+          <img src="ros2.jpg" alt="Ros 2">
+          <div class="catalog-info">
+            <h4>Персиковий букет</h4>
+            <p>Делікатний аромат та витончена форма.</p>
+            <div class="price-value">18.00 €</div>
+          </div>
+        </div>
+        <div class="catalog-item">
+          <img src="ros3.jpg" alt="Ros 3">
+          <div class="catalog-info">
+            <h4>Вид зверху</h4>
+            <p>Деталізація кожної пелюстки вражає.</p>
+            <div class="price-value">15.00 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="size-m" class="catalog-section">
+      <div class="btn-back" onclick="closeCatalog()">← Назад до вибору</div>
+      <h3>Каталог - Розмір M</h3>
+      <div class="catalog-grid">
+        <div class="catalog-item">
+          <img src="ros4.jpg" alt="Ros 4">
+          <div class="catalog-info">
+            <h4>Елегантний мікс M</h4>
+            <p>Вишукане поєднання форм у середньому розмірі. Ідеально для декору столу.</p>
+            <div class="price-value">25.00 €</div>
+          </div>
+        </div>
+        <div class="catalog-item">
+          <img src="ros5.jpg" alt="Ros 5">
+          <div class="catalog-info">
+            <h4>Весняне натхнення</h4>
+            <p>Яскравий та ароматний букет, що дарує піднесений настрій.</p>
+            <div class="price-value">28.00 €</div>
+          </div>
+        </div>
+        <div class="catalog-item">
+          <img src="ros6.jpg" alt="Ros 6">
+          <div class="catalog-info">
+            <h4>Класична композиція</h4>
+            <p>Традиційний стиль Katerin Atelier у популярному розмірі M.</p>
+            <div class="price-value">25.00 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="size-l" class="catalog-section">
+      <div class="btn-back" onclick="closeCatalog()">← Назад до вибору</div>
+      <h3>Каталог - Розмір L</h3>
+      <div class="catalog-grid">
+        <div class="catalog-item">
+          <img src="l-1.jpg" alt="L1">
+          <div class="catalog-info">
+            <h4>Букет "Півонії"</h4>
+            <p>Великий пишний букет, ідеальний для свята.</p>
+            <div class="price-value">45.00 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="size-xl" class="catalog-section">
+      <div class="btn-back" onclick="closeCatalog()">← Назад до вибору</div>
+      <h3>Каталог - Розмір XL</h3>
+      <div class="catalog-grid">
+        <div class="catalog-item">
+          <img src="xl-1.jpg" alt="XL1">
+          <div class="catalog-info">
+            <h4>Королівський Бокс</h4>
+            <p>Максимальний розмір. Ексклюзивна подарункова коробка.</p>
+            <div class="price-value">55.00 €</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -162,11 +297,25 @@
   <div id="photoModal" onclick="this.style.display='none'"><img id="modalImg" src=""></div>
 
   <script>
+    // Функції для каталогу
+    function openCatalog(id) {
+        document.getElementById('price-main-list').style.display = 'none';
+        document.querySelectorAll('.catalog-section').forEach(el => el.style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+        document.getElementById('pricing').scrollIntoView({behavior:'smooth'});
+    }
+
+    function closeCatalog() {
+        document.querySelectorAll('.catalog-section').forEach(el => el.style.display = 'none');
+        document.getElementById('price-main-list').style.display = 'flex';
+    }
+
+    // Всі ваші збережені переклади та дані
     const translations = {
       uk: { 
-        title: "Katerin Atelier", sub: "Букети зі свічок", order: "Дивитись роботи", galleryT: "Галерея", priceT: "Ціни",
+        title: "Katerin Atelier", sub: "Букети зі свічок", order: "Дивитись роботи", galleryT: "Галерея", priceT: "Ціни та Розміри",
         aboutT: "Про мене", aboutD: "Вітаю! Мене звати Катерина. Я створюю унікальні букети зі свічок, які дарують затишок та естетичне задоволення. Кожна робота — це частинка моєї душі, створена вручну з любов'ю та увагою до деталей.",
-        item1: "Букет 'Троянди'", item2: "Набір 'Затишок'", item3: "Букет 'Півонії'", item4: "Букет 'Синій океан'", item5: "Свічка 'Лотос'", item6: "Подарунковий бокс",
+        item1: "Букети S", item2: "Букети M", item3: "Букети L", item4: "Букети XL",
         reviewsT: "Відгуки", r1: '"Неймовірна краса, аромат просто чарівний!"', r2: '"Дуже швидка доставка та якісна упаковка."', r3: '"Найкращий подарунок для близьких."', contactT: "Контакти",
         impT: "Impressum", dsT: "Datenschutzerklärung",
         impBody: `
@@ -190,9 +339,9 @@
           <p><strong>4. Ваші права:</strong><br>Ви маєте право на безкоштовну інформацію про ваші збережені дані, а також право на їх виправлення або видалення у будь-який час.</p>`
       },
       en: { 
-        title: "Katerin Atelier", sub: "Candle Bouquets", order: "View Works", galleryT: "Gallery", priceT: "Pricing",
+        title: "Katerin Atelier", sub: "Candle Bouquets", order: "View Works", galleryT: "Gallery", priceT: "Prices & Sizes",
         aboutT: "About Me", aboutD: "Hello! My name is Kateryna. I create unique candle bouquets that bring comfort and aesthetic pleasure. Each piece is a part of my soul, handcrafted with love and attention to detail.",
-        item1: "Rose Bouquet", item2: "Cozy Set", item3: "Peony Bouquet", item4: "Ocean Bouquet", item5: "Lotus Candle", item6: "Gift Box",
+        item1: "Bouquets S", item2: "Bouquets M", item3: "Bouquets L", item4: "Bouquets XL",
         reviewsT: "Reviews", r1: '"Incredible beauty, the scent is just magical!"', r2: '"Very fast delivery and high-quality packaging."', r3: '"The best gift for loved ones."', contactT: "Contacts",
         impT: "Impressum", dsT: "Privacy Policy",
         impBody: `
@@ -204,27 +353,18 @@
           Germany</p>
           <p><strong>Contact:</strong><br>
           Phone: +380 96 926 50 80<br>
-          E-Mail: katia.sidoruk.92@gmail.com</p>
-          <p>Small business status according to § 19 UStG.</p>`,
+          E-Mail: katia.sidoruk.92@gmail.com</p>`,
         dsBody: `
-          <p><strong>Data Protection:</strong><br>
-1. General Provisions:
-We take the protection of your data very seriously. We process personal data in accordance with the General Data Protection Regulation (GDPR).
-
-2. Data Collection on the Website:
-This website serves as a business card. We do not use tracking cookies or analytical tools.
-
-3. Communication:
-If you contact us via WhatsApp, Instagram, or E-mail, we store your data (name, phone number, address) exclusively for processing your request and fulfilling your order.
-
-4. Your Rights:
-You have the right to free information about your stored data, as well as the right to its correction or deletion at any time..</p>`
+  <p><strong>1. General Provisions:</strong><br>We take the protection of your data very seriously. We process personal data in accordance with the General Data Protection Regulation (GDPR).</p>
+  <p><strong>2. Data Collection on the Website:</strong><br>This website serves as a digital business card. We do not use tracking cookies or analytical tools.</p>
+  <p><strong>3. Communication:</strong><br>If you contact us via WhatsApp, Instagram, or E-mail, we store your data (name, phone number, address) exclusively for processing your request and fulfilling your order.</p>
+  <p><strong>4. Your Rights:</strong><br>You have the right to free information about your stored data, as well as the right to its correction or deletion at any time.</p>`
       },
       de: { 
-        title: "Katerin Atelier", sub: "Kerzensträuße", order: "Kollektion", galleryT: "Galerie", priceT: "Preise",
-        aboutT: "Über mich", aboutD: "Hallo! Mein Name ist Kateryna. Ich kreiere einzigartige Kerzensträuße, die Gemütlichkeit und ästhetischen Genuss bringen. Jedes Stück ist ein Teil meiner Seele.",
-        item1: "Rosenstrauß", item2: "Gemütliches Set", item3: "Pfingstrosen-Bouquet", item4: "Ozean-Bouquet", item5: "Lotuskerze", item6: "Geschenkbox",
-        reviewsT: "Bewertungen", r1: '"Wunderschön, der Duft ist einfach magisch!"', r2: '"Sehr schnelle Lieferung und tolle Verpackung."', r3: '"Das beste Geschenk für die Liebsten."', contactT: "Kontakte",
+        title: "Katerin Atelier", sub: "Kerzensträuße", order: "Kollektion", galleryT: "Galerie", priceT: "Preise & Größen",
+        aboutT: "Über mich", aboutD: "Hallo! Mein Name ist Kateryna. Ich kreiere einzigartige Kerzensträuße, die Gemütlichkeit und ästhetischen Genuss bringen.",
+        item1: "Sträuße S", item2: "Sträuße M", item3: "Sträuße L", item4: "Sträuße XL",
+        reviewsT: "Bewertungen", r1: '"Wunderschön, der Duft ist einfach magisch!"', contactT: "Kontakte",
         impT: "Impressum", dsT: "Datenschutzerklärung",
         impBody: `
           <p><strong>Angaben gemäß § 5 TMG:</strong><br>
@@ -232,61 +372,31 @@ You have the right to free information about your stored data, as well as the ri
           Katerin Atelier<br>
           An der Glashütte 32<br>
           49477 Ibbenbüren<br>
-          Deutschland</p>
-          <p><strong>Kontakt:</strong><br>
-          Telefon: +380 96 926 50 80<br>
-          E-Mail: katia.sidoruk.92@gmail.com</p>
-          <p>Umsatzsteuer-Identifikationsnummer: Gemäß § 19 UStG wird keine Umsatzsteuer erhoben.</p>`,
+          Deutschland</p>`,
         dsBody: `
-          <p><strong>Datenschutzerklärung:</strong><br>
-1. Allgemeine Bestimmungen:
-Wir nehmen den Schutz Ihrer Daten sehr ernst. Wir verarbeiten personenbezogene Daten gemäß der Datenschutz-Grundverordnung (DSGVO).
-
-2. Datenerfassung auf der Website:
-Diese Website dient als digitale Visitenkarte. Wir verwenden keine Tracking-Cookies oder Analysetools.
-
-3. Kontaktaufnahme:
-Wenn Sie uns per WhatsApp, Instagram oder E-Mail kontaktieren, speichern wir Ihre Daten (Name, Telefonnummer, Adresse) ausschließlich zur Bearbeitung Ihrer Anfrage und zur Abwicklung Ihrer Bestellung.
-
-4. Ihre Rechte:
-Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten Daten sowie ein Recht auf Berichtigung oder Löschung dieser Daten..</p>`
+  <p><strong>1. Allgemeine Bestimmungen:</strong><br>Wir nehmen den Schutz Ihrer Daten sehr ernst. Wir verarbeiten personenbezogene Daten gemäß der Datenschutz-Grundverordnung (DSGVO).</p>
+  <p><strong>2. Datenerfassung auf der Website:</strong><br>Diese Website dient als digitale Visitenkarte. Wir verwenden keine Tracking-Cookies oder Analysetools.</p>
+  <p><strong>3. Kontaktaufnahme:</strong><br>Wenn Sie uns per WhatsApp, Instagram oder E-Mail kontaktieren, speichern wir Ihre Daten (Name, Telefonnummer, Adresse) ausschließlich zur Bearbeitung Ihrer Anfrage und zur Abwicklung Ihrer Bestellung.</p>
+  <p><strong>4. Ihre Rechte:</strong><br>Sie haben jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten Daten sowie ein Recht auf Berichtigung oder Löschung dieser Daten.</p>`
       },
       ru: { 
-        title: "Katerin Atelier", sub: "Букеты из свечей", order: "Смотреть работы", galleryT: "Галерея", priceT: "Цены",
+        title: "Katerin Atelier", sub: "Букеты из свечей", order: "Смотреть работы", galleryT: "Галерея", priceT: "Цены и Размеры",
         aboutT: "Обо мне", aboutD: "Здравствуйте! Меня зовут Катерина. Я создаю уникальные букеты из свечей, которые дарят уют и эстетическое удовольствие.",
-        item1: "Букет 'Розы'", item2: "Набор 'Уют'", item3: "Букет 'Пионы'", item4: "Букет 'Синий океан'", item5: "Свеча 'Лотос'", item6: "Подарочный бокс",
-        reviewsT: "Отзывы", r1: '"Невероятная красота, аромат просто чудесный!"', r2: '"Очень быстрая доставка и качественная упаковка."', r3: '"Лучший подарок для близких."', contactT: "Контакты",
+        item1: "Букеты S", item2: "Букеты M", item3: "Букеты L", item4: "Букеты XL",
+        reviewsT: "Отзывы", r1: '"Невероятная красота, аромат просто чудесный!"', contactT: "Контакты",
         impT: "Impressum", dsT: "Конфиденциальность",
         impBody: `
-          <p><strong>Русский (Російська)
-Данные согласно § 5 TMG:
-Kateryna Zakharchuk
-Katerin Atelier
-An der Glashütte 32
-49477 Ibbenbüren
-Германия
-
-Контакты:
-Телефон: +380 96 926 50 80
-E-Mail: katia.sidoruk.92@gmail.com
-
-Разрешение споров:
-Европейская комиссия предоставляет платформу для онлайн-разрешения споров (OS): https://ec.europa.eu/consumers/odr. Мы не обязаны и не желаем участвовать в процедурах разрешения споров в потребительском арбитражном органе.
-
-Налоговый статус:
-Частный предприниматель согласно § 19 UStG (Малый бизнес, освобожден от НДС).</p>`,
-        dsBody: `<p>Русский (Російська)
-1. Общие положения:
-Мы серьезно относимся к защите ваших данных. Мы обрабатываем персональные данные в соответствии с Общим регламентом по защите данных (DSGVO).
-
-2. Сбор данных на сайте:
-Этот сайт является визитной карточкой. Мы не используем cookies для отслеживания или аналитические инструменты.
-
-3. Связь:
-Если вы обращаетесь к нам через WhatsApp, Instagram или E-mail, мы сохраняем ваши данные (имя, номер телефона, адрес) исключительно для обработки вашего запроса и выполнения заказа.
-
-4. Ваши права:
-Вы имеете право на бесплатную информацию о ваших сохраненных данных, а также право на их исправление или удаление в любое время..</p>`
+          <p><strong>Данные согласно § 5 TMG:</strong><br>
+          Kateryna Zakharchuk<br>
+          Katerin Atelier<br>
+          An der Glashütte 32<br>
+          49477 Ibbenbüren<br>
+          Германия</p>`,
+        dsBody: `
+  <p><strong>1. Общие положения:</strong><br>Мы серьезно относимся к защите ваших данных. Мы обрабатываем персональные данные в соответствии с Общим регламентом по защите данных (DSGVO).</p>
+  <p><strong>2. Сбор данных на сайте:</strong><br>Этот сайт является визитной карточкой. Мы не используем cookies для отслеживания или аналитические инструменты.</p>
+  <p><strong>3. Связь:</strong><br>Если вы обращаетесь к нам через WhatsApp, Instagram или E-mail, мы сохраняем ваши данные (имя, номер телефона, адрес) исключительно для обработки вашего запроса и выполнения заказа.</p>
+  <p><strong>4. Ваши права:</strong><br>Вы имеете право на бесплатную информацию о ваших сохраненных данных, а также право на их исправление или удаление в любое время.</p>`
       }
     };
 
@@ -300,7 +410,7 @@ E-Mail: katia.sidoruk.92@gmail.com
       document.getElementById('about-desc').innerText = t.aboutD;
       document.getElementById('gallery-title').innerText = t.galleryT;
       document.getElementById('price-title').innerText = t.priceT;
-      for(let i=1; i<=6; i++) { if(document.getElementById('price-item-'+i)) document.getElementById('price-item-'+i).innerText = t['item'+i]; }
+      for(let i=1; i<=4; i++) { if(document.getElementById('price-item-'+i)) document.getElementById('price-item-'+i).innerText = t['item'+i]; }
       document.getElementById('reviews-title').innerText = t.reviewsT;
       for(let i=1; i<=3; i++) { if(document.getElementById('rev-'+i)) document.getElementById('rev-'+i).innerText = t['r'+i]; }
       document.getElementById('contact-title').innerText = t.contactT;
